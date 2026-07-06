@@ -28,8 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-require_once WINDMILL_DATA_PLUGIN_DIR . 'vendor/autoload.php';
-
 /**
  * Define plugin global constants.
  */

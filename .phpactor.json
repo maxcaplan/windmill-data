@@ -1,0 +1,5 @@
+{
+	"$schema": "/phpactor.schema.json",
+	"php_code_sniffer.enabled": true,
+	"indexer.max_filesize_to_index": 9000000
+}
