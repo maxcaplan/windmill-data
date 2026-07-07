@@ -38,8 +38,16 @@ define( 'WINDMILL_DATA_PLUGIN_BASE', plugin_basename( __FILE__ ) );
 define( 'WINDMILL_DATA_UPLOADS_DIR', wp_upload_dir()['basedir'] . '/windmill-data/' );
 define( 'WINDMILL_DATA_UPLOADS_URL', wp_upload_dir()['baseurl'] . '/windmill-data/' );
 
+define( 'WINDMILL_DATA_TABLE_PREFIX', 'windmill_data_' );
+
+define( 'WINDMILL_DATA_DB_VERSION', 1 );
+define( 'WINDMILL_DATA_DB_VERSION_KEY', 'windmill_data_version' );
+
+define( 'WINDMILL_DATA_COLLECTIONS_TABLE_SUFFIX', 'collections' );
+
 /**
  * Require plugin includes.
  */
 
 require_once WINDMILL_DATA_PLUGIN_DIR . 'incs/setup/index.php';
+require_once WINDMILL_DATA_PLUGIN_DIR . 'incs/database/index.php';
