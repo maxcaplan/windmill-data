@@ -17,7 +17,8 @@
 	"license": "GPL-3.0",
 	"author": "Max Caplan",
 	"scripts": {
-		"build": "wp-scripts build --webpack-copy-php --blocks-manifest",
+		"generate:icons": "node ./scripts/generate_icons.js",
+		"build": "wp-scripts build --webpack-copy-php --blocks-manifest && npm run build:icons",
 		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
 		"test:unit": "wp-scripts test-unit-js",
 		"lint:css": "wp-scripts lint-style",
@@ -29,6 +30,7 @@
 		"@types/webpack": "^5.28.5",
 		"@wordpress/prettier-config": "^4.39.0",
 		"@wordpress/scripts": "^31.4.0",
+		"fantasticon": "^4.1.0",
 		"jest": "^30.2.0",
 		"prettier": "3.8.1",
 		"webpack": "^5.105.0",

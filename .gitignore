@@ -9,6 +9,7 @@ vendor/
 *.tar.gz
 *.zip
 build/
+generated/
 .php-cs-fixer.*
 
 # Generated css files

@@ -63,6 +63,7 @@ module.exports = {
 		'js/editor': path.resolve(process.cwd(), 'src', 'editor.js'),
 		'css/main': path.resolve(process.cwd(), 'src/scss', 'main.scss'),
 		'css/editor': path.resolve(process.cwd(), 'src/scss', 'editor.scss'),
+		'css/admin': path.resolve(process.cwd(), 'src/scss', 'admin.scss'),
 		// Get entries for core block styles
 		...getDirEntries('src/scss/blocks/core', 'css/blocks/core', {
 			extension: 'scss',
