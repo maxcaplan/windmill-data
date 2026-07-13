@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Plugin data page collection view
  *
@@ -6,6 +7,10 @@
  */
 
 namespace WindmillData\Admin\Data;
+
+use function WindmillData\get_collection;
+
+require_once WINDMILL_DATA_PLUGIN_DIR . 'incs/class-collection.php';
 
 /**
  * Prevent direct file access for plugin
@@ -31,12 +36,19 @@ $windmill_data_redirect_url = esc_url( remove_query_arg( array( 'paged', 'orderb
 
 $windmill_data_collection_id = isset( $_GET['collection-id'] ) ? intval( $_GET['collection-id'] ) : null;
 
-$windmill_data_collection = null;
+$windmill_data_collection = get_collection( $windmill_data_collection_id );
+
+if ( empty( $windmill_data_collection ) ) {
+	wp_die(
+		'<h1>' . __( 'Collection Not Found', 'windmill-data' ) . '</h1>',
+		404
+	);
+}
 
 ?>
 
 <div class="wrap">
 	<h1 class="wp-heading-inline">
-		<?php echo 'Collection: '; ?>
+		<?php echo 'Collection: ' . $windmill_data_collection->name; ?>
 	</h1>
 </div>

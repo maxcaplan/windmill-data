@@ -252,6 +252,80 @@ function count_collections() {
 }
 
 /**
+ * Retrieves a collection by id in database.
+ *
+ * The fields param determins what data is gotten for the collection as follows:
+ *
+ * - 'all' (default): All data fields
+ * - 'id': Just the id data field
+ *
+ * @param int    $id Id of collection to get.
+ * @param string $fields Optional. What fields to get for collection.
+ *
+ * @global wpdb $wpdb WordPress database abstraction object.
+ *
+ * @return Collection
+ */
+function get_collection( $id, $fields = 'all' ) {
+	global $wpdb;
+
+	if ( ! isset( $id ) || empty( $id ) ) {
+		return;
+	}
+
+	$collections_table_name = get_collections_table_name();
+	$items_table_name       = get_collection_items_table_name();
+
+	$collection_id = intval( $id );
+
+	$all_fields = strtolower( $fields ) === 'all';
+
+	$select_clause = $all_fields ? 'SELECT t.*, IFNULL(tt.count, 0) AS `tt.count`' : 'SELECT t.id';
+	$from_clause   = "FROM $collections_table_name AS t";
+	$join_clause   = $all_fields ? "LEFT JOIN (
+			SELECT $items_table_name.table_name, COUNT(*) AS count FROM $items_table_name GROUP BY $items_table_name.table_name
+		) AS tt ON tt.table_name = t.table_name" : '';
+	$where_clause  = $wpdb->prepare( 'WHERE t.id = %d', $collection_id );
+
+	$request =
+		"$select_clause
+		$from_clause
+		$join_clause
+		$where_clause;";
+
+	$results = $wpdb->get_results( $request );
+
+	if ( $wpdb->last_error ) {
+		error_log( "Windmill Data: failed to get collections '$wpdb->last_error'" );
+		return;
+	}
+
+	$collections = parse_collections( $results );
+
+	if ( empty( $collections ) ) {
+		return;
+	}
+
+	if ( ! is_array( $collections ) ) {
+		return $collections;
+	}
+
+	return $collections[0];
+}
+
+/**
+ * Check if a collection exists for a given id
+ *
+ * @param int $id Id of collection to check for.
+ *
+ * @return bool
+ */
+function collection_exists( $id ) {
+	$colection  = get_collection( $id, 'id' );
+	return ! empty( $colection );
+}
+
+/**
  * Parse and sanitize the orderby key for collections
  *
  * @param string $orderby_raw Alias for the field to order by.
