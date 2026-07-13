@@ -28,14 +28,25 @@ function add_admin_menu_page() {
 		'windmill',
 		__NAMESPACE__ . '\admin_page_html',
 		'',
-		75
+		30
 	);
 }
+
+add_action( 'admin_menu', __NAMESPACE__ . '\add_admin_menu_page' );
 
 /**
  * Add plugin data submenu page
  */
 function add_data_submenu_page() {
+	add_submenu_page(
+		'windmill',
+		'Windmill',
+		'Overview',
+		'manage_options',
+		'windmill',
+		__NAMESPACE__ . '\admin_page_html'
+	);
+
 	add_submenu_page(
 		'windmill',
 		'Data',
@@ -45,6 +56,34 @@ function add_data_submenu_page() {
 		__NAMESPACE__ . '\data_page_html'
 	);
 }
+
+add_action( 'admin_menu', __NAMESPACE__ . '\add_data_submenu_page' );
+
+/**
+ * Add plugin card to Windmill admin page
+ *
+ * @param array $cards Plugin cards data.
+ *
+ * @return array
+ */
+function add_windmill_admin_plugin_card( $cards ) {
+	$actions = array(
+		__( 'View Collections', 'windmill-data' ) => add_query_arg(
+			array( 'page' => 'data' ),
+			admin_url( 'admin.php' )
+		),
+	);
+
+	$cards['data'] = array(
+		'title'       => __( 'Data', 'windmill-data' ),
+		'description' => __( 'Customizable data management', 'windmill-data' ),
+		'actions'     => $actions,
+		'icon'        => 'dashicons-database',
+	);
+	return $cards;
+}
+
+add_filter( 'windmill_admin_plugin_cards', __NAMESPACE__ . '\add_windmill_admin_plugin_card' );
 
 /**
  * Plugin admin menu page html
@@ -59,6 +98,3 @@ function admin_page_html() {
 function data_page_html() {
 	require WINDMILL_DATA_PLUGIN_DIR . 'incs/admin/data/index.php';
 }
-
-add_action( 'admin_menu', __NAMESPACE__ . '\add_admin_menu_page' );
-add_action( 'admin_menu', __NAMESPACE__ . '\add_data_submenu_page' );

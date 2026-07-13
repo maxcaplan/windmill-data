@@ -2,3 +2,15 @@
 	font-family: WindmillAdminIcons !important;
 	content: '\f101' !important;
 }
+
+.windmill-overview-card__actions-list {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none !important;
+
+	li {
+		margin: 0 !important;
+	}
+}
